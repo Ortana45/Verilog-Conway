@@ -60,13 +60,17 @@ hvsync_generator hvsync_gen(
 wire frame_active;
 assign frame_active = (pix_x >= 64 && pix_x < 640-64 && pix_y >= 112 && pix_y < 480-112) ? 1 : 0;
 
-// look up into the 8x8 icon bitmap for live cells
+// Scale the 8x8 live-cell icon to fill each 64x64 cell
 wire icon_pixel;
-assign icon_pixel = icon[pix_y[2:0]][pix_x[2:0]];
+assign icon_pixel = icon[board_y[5:3]][board_x[5:3]];
 
 // compute index into board state
-wire [10:0] cell_index;
-assign cell_index = (pix_y[7:3] << 6) | pix_x[8:3];
+wire [9:0] board_x;
+wire [9:0] board_y;
+assign board_x = pix_x - 10'd64;
+assign board_y = pix_y - 10'd112;
+wire [6:0] cell_index;
+assign cell_index = frame_active ? {board_y[7:6], board_x[8:6]} : 7'd0;
 
 // generate RGB signals
 assign R = (video_active & frame_active) ? {board_state[cell_index] & icon_pixel, 1'b1} : 2'b00;
@@ -83,7 +87,7 @@ assign boot_reset = ~rst_n;
 
 // ----------------- SIMULATION PARAMS -------------------------
 
-localparam logWIDTH = 6, logHEIGHT = 5;         // 64x32 board
+localparam logWIDTH = 3, logHEIGHT = 2;         // 8x4 board
 localparam UPDATE_INTERVAL = CLOCK_FREQ / 10;   // 5 Hz simulation update
 
 localparam WIDTH = 2 ** logWIDTH;
