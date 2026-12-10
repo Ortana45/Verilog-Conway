@@ -1,20 +1,20 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+This design displays Conway's Game of Life on a VGA output. A 640x480 VGA timing generator provides the horizontal and vertical sync signals. The visible area shows a 64x32 cell grid, with live cells drawn as small icons.
+
+The simulation updates the grid over time. Input bit 0 controls whether it is running (0 runs, 1 pauses). Input bit 1 requests a new randomized board state.
 
 ## How to test
 
-Explain how to use your project
+Run the RTL testbench from the repository's test directory:
+
+    cd test
+    make
+
+The workshop's test instructions add cocotb.pass_test() at the start of both tests, so this currently checks the test setup and exits early; it does not compare rendered frames against reference images.
+
+For hardware, connect the Tiny Tapeout VGA signals to a compatible VGA PMOD/adapter and display. Use input bit 0 to pause or run the simulation and bit 1 to request a randomized board.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+A VGA PMOD or compatible adapter and VGA display are needed to view the video output.
