@@ -1,6 +1,6 @@
 ## How it works
 
-This design displays Conway's Game of Life on a VGA output. A 640x480 VGA timing generator provides the horizontal and vertical sync signals. The visible area shows a 64x32 cell grid, with live cells drawn as small icons.
+This design displays Conway's Game of Life on a VGA output. A 640x480 VGA timing generator provides the horizontal and vertical sync signals. The visible area shows a 16x8 cell grid, with live cells drawn as icons scaled to fit each 32x32 cell.
 
 The simulation updates the grid over time. Input bit 0 controls whether it is running (0 runs, 1 pauses). Input bit 1 requests a new randomized board state.
 
